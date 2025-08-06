@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>hello there!!!</h1>
+    <div
+      id="colorbox"
+      style="width: 250px; height: 100px; border: 1px solid black"
+    ></div>
+    <input type="text" id="colorInput" />
+    <button id="btn">apply</button>
+    <script>
+      let colorInput = document.getElementById("colorInput");
+      let box = document.getElementById("colorbox");
+      let btn = document.getElementById("btn");
+      btn.addEventListener("click", function () {
+        box.style.backgroundColor = colorInput.value;
+      });
+    </script>
+  </body>
+</html>

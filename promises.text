@@ -1,0 +1,91 @@
+✅ What is a Promise in JavaScript?
+A Promise is an object that represents the eventual 
+completion (or rejection) of an asynchronous operation 
+and its resulting value.
+ It helps write asynchronous 
+code in a more manageable and readable way.
+
+
+1. resolve(value) — Call this to mark the promise as fulfilled with a value.
+
+2. reject(error) — Call this to mark the promise as rejected with an error.
+
+🧠 Under the Hood:
+
+3. When resolve("Data loaded") is called, the .then() method receives that value.
+
+4. When reject("Error") is called, the .catch() method receives that error.
+
+
+
+✅ What is Callback Hell?
+    Callback Hell occurs when callbacks are nested within 
+    other callbacks multiple levels deep, making code hard 
+    to read, maintain, and debug.
+    This kind of nesting leads to "pyramid of doom" structure.
+
+✅ What is Inversion of Control in JavaScript?
+    Inversion of Control (IoC) refers to giving the control of
+    code execution to a third-party function (like a callback function).
+    When using callbacks, we often lose control over when or how the
+    callback will be executed.
+
+
+✅ Summary (for Interview Clarity):
+
+    "Callbacks are the traditional way to handle async code, but they
+    lead to issues like callback hell and inversion of control. 
+    Promises were introduced to address these problems by making 
+    asynchronous code more readable and manageable. Promises support 
+    chaining, better error handling, and allow regaining control over
+    execution flow. In modern JavaScript, we often use async/await 
+    on top of Promises for cleaner syntax."
+
+How is a Promise immutable?
+A Promise in JavaScript is immutable in terms of its resolved value or rejected reason 
+— once a Promise is settled (resolved or rejected), its state and value cannot be changed.
+      
+🧱 Promise Chaining
+Promises can be chained using .then()
+to avoid callback hell and handle sequences.
+
+⚙️ Promise Methods (Built-in)
+1. Promise.all()
+    Waits for all promises to resolve; fails if any one fails.
+
+    Promise.all([fetchUser(), fetchPosts()])
+    .then(([user, posts]) => console.log(user, posts))
+    .catch(err => console.error(err));
+
+2. Promise.race()
+    Returns the first settled promise (fulfilled or rejected).
+
+3. Promise.allSettled()
+    Waits for all promises to settle (either resolved or rejected) and returns their results.
+
+4. Promise.any()
+    Returns the first fulfilled promise (ignores rejections).
+
+
+✨ Why Use Promises?
+1. Cleaner, more readable asynchronous code
+2. Avoids callback hell
+3. Provides better error handling
+4. Enables chaining of asynchronous operations
+5. Solves inversion of control
+
+✅ Promise vs Callback Comparison
+Feature	           Callback	                    Promise
+Nesting	           Deep nesting (callback hell)	Flat chaining
+Error handling	   Must handle in each callback	Centralized .catch()
+Inversion 
+of Control         High	                        Low
+State Management   Manual	                    Built-in with .then/.catch()
+
+
+💡 Best Practices with Promises
+1. Always handle errors using .catch() or try...catch.
+2. Chain .then() instead of nesting them.
+3. Use Promise.all() for parallel execution when tasks are independent.
+4. Use async/await for more readable code in modern JavaScript.
+5. Don’t modify a resolved/rejected Promise (it's immutable).

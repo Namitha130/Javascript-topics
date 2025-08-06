@@ -1,0 +1,7 @@
+in DOm, when we are adding evnets to the nested elements.
+event travels in 2 phase 1. capturing - event applies from document to targeted element (does top-down wards)
+                         2. bubbling - event applies from targeted element to document upto window (up-wards)
+
+most of the event listener adds bubbling defaultly , 
+but we can add capturing by passing true or false as third argument to event 
+we can stop the event bubbling out by stopProgagation() method
